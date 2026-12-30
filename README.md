@@ -1,32 +1,18 @@
-# React + TypeScript + Vite
+# boutique-react
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Mini-boutique en React et TypeScript : catalogue, recherche, filtre et panier.
 
-Currently, two official plugins are available:
+npm install
+npm run dev
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Comparaison des deux ateliers
 
-## React Compiler
+1. Appels d'affichage
+Atelier 1 (partie 1) : j'écrivais afficherPanier() 3 fois et afficherCatalogue() 1 fois, en plus de deux écouteurs qui l'appelaient. Atelier 2 : 0 fois, React réaffiche quand l'état change.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+2. Fichiers identiques
+types.ts, catalogue.ts, outils.ts et panier.ts : ils contiennent des données et des calculs, sans manipulation de la page.
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+3. Un avantage et une difficulté
+Avantage : je n'ai plus à mettre l'écran à jour moi-même.
+Difficulté : comprendre comment les fonctions passent de App aux composants avec les props.
